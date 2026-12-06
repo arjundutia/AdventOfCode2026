@@ -2,7 +2,7 @@ import java.util.*;
 import java.nio.file.*;
 import java.io.IOException;
 
-public class Day03 {
+public class Day04 {
     public static void main(String[] args) throws IOException {
         List<String> input = Files.readAllLines(
                 Path.of("inputs/day04.txt"));
