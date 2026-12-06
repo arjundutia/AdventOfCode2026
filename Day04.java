@@ -8,7 +8,7 @@ public class Day04 {
                 Path.of("inputs/day04.txt"));
 
         System.out.println("Part 1: " + part1(input));
-        // System.out.println("Part 2: " + part2(input));
+        System.out.println("Part 2: " + part2(input));
     }
 
     public static int part1(List<String> input) {
@@ -23,6 +23,20 @@ public class Day04 {
         }
 
         return sum;
+    }
+
+    public static int part2(List<String> input) {
+        String barcode = "";
+        for (String b : input) {
+            barcode += b;
+        }
+
+        int patternLength = 1;
+        while (!isValid(barcode, patternLength)) {
+            patternLength++;
+        }
+
+        return patternLength;
     }
 
     public static boolean isValid(String barcode, int patternLength) {
