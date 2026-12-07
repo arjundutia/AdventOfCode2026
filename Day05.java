@@ -8,7 +8,7 @@ public class Day05 {
                 Path.of("inputs/day05.txt"));
 
         System.out.println("Part 1: " + part1(input));
-        // System.out.println("Part 2: " + part2(input));
+        System.out.println("Part 2: " + part2(input));
     }
 
     public static int part1(String input) {
@@ -22,7 +22,7 @@ public class Day05 {
                 for (String b3 : buttons) {
                     int curr = val(b3, val(b2, val(b1, 0)));
                     if (!numbers.contains(curr)) {
-                        sum += val(b3, val(b2, val(b1, 0)));
+                        sum += curr;
                         numbers.add(curr);
                     }
                 }
@@ -30,6 +30,26 @@ public class Day05 {
         }
 
         return sum;
+    }
+
+    public static int part2(String input) {
+        List<String> buttons = Arrays.asList(input.split(" "));
+
+        Set<Integer> visited = new HashSet<>();
+        visited.add(0);
+
+        dfs(0, buttons, visited);
+
+        return visited.stream().mapToInt(Integer::intValue).sum();
+    }
+
+    public static void dfs(int curr, List<String> buttons, Set<Integer> visited) {
+        for (String button : buttons) {
+            int val = val(button, curr);
+            if (val <= 9999 && visited.add(val)) {
+                dfs(val, buttons, visited);
+            }
+        }
     }
 
     public static int val(String button, int curr) {
